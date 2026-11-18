@@ -1,0 +1,4 @@
+node_modules/
+.hyperframes/
+meu-primeiro-video/renders/
+*.log

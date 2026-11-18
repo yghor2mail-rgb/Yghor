@@ -1,0 +1,61 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #title-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+    }
+    #title-kicker {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+    }
+    #title-rule {
+      width: 520px;
+      height: 3px;
+      background: var(--gold);
+    }
+    #title-text {
+      font-family: "Playfair Display", serif;
+      font-weight: 700;
+      font-size: 132px;
+      line-height: 1.1;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="title" data-width="1920" data-height="1080">
+    <div id="title-card">
+      <div id="title-kicker" data-var-text="kicker">ALMEIDA GASPAR ENGENHARIA E CONSTRUÇÕES</div>
+      <div id="title-rule"></div>
+      <h1 id="title-text" data-var-text="title">Meu primeiro vídeo</h1>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Quadro 0 já mostra a assinatura e o filete (miniatura em redes sociais)
+    tl.fromTo("#title-rule", { scaleX: 0.25 }, { scaleX: 1, duration: 0.8, ease: "power3.inOut" }, 0);
+    tl.fromTo("#title-kicker", { opacity: 1, y: 0 }, { opacity: 1, y: 0, duration: 0.01 }, 0);
+    tl.fromTo(
+      "#title-text",
+      { opacity: 0, y: 40, filter: "blur(10px)" },
+      { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power4.out" },
+      0.35,
+    );
+    // Leve aproximação durante a permanência
+    tl.fromTo("#title-card", { scale: 1 }, { scale: 1.04, duration: 4.2, ease: "none" }, 0.1);
+    // Saída
+    tl.to("#title-kicker, #title-rule, #title-text", { opacity: 0, duration: 0.5, ease: "power2.in", stagger: 0.04 }, 4.35);
+    window.__timelines["title"] = tl;
+  </script>
+</template>

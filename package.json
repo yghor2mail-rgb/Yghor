@@ -1,0 +1,23 @@
+{
+  "name": "yghor",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yghor2mail-rgb/Yghor.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/yghor2mail-rgb/Yghor/issues"
+  },
+  "homepage": "https://github.com/yghor2mail-rgb/Yghor#readme",
+  "devDependencies": {
+    "hyperframes": "^0.9.67"
+  }
+}
