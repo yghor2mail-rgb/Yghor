@@ -1,52 +1,61 @@
 <template>
   <style>
-
 @font-face{font-family:'Fredoka';src:url('assets/fonts/fredoka.woff2') format('woff2');font-weight:300 700;}
 @font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:400 700;}
 
 #coracao{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#FBF6EC;font-family:'Fredoka',sans-serif;color:#2F3B72;}
 #coracao .full{position:absolute;inset:0;width:1080px;height:1920px;}
 #coracao .ttl{position:absolute;left:130px;right:130px;text-align:center;font-weight:600;letter-spacing:-0.01em;line-height:1.02;}
+#coracao .ttl span{display:inline-block;}
 #coracao .hand{position:absolute;left:130px;right:130px;text-align:center;font-family:'Caveat',cursive;font-weight:700;color:#C25A45;line-height:1;}
 #coracao .photo{position:absolute;}
 #coracao .photo .pin{position:absolute;inset:0;background:#FFFDF8;padding:18px;border-radius:20px;box-shadow:0 18px 40px rgba(80,60,30,.18),0 3px 8px rgba(80,60,30,.10);}
-#coracao .photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;}
+#coracao .photo .crop{position:absolute;inset:18px;overflow:hidden;border-radius:10px;}
+#coracao .photo img{display:block;width:100%;height:100%;object-fit:cover;}
 #coracao .tape{position:absolute;width:170px;height:44px;left:50%;top:-20px;margin-left:-85px;background:rgba(246,217,138,.85);border-radius:4px;}
-#coracao .chip{position:absolute;font-weight:600;font-size:36px;padding:12px 26px;border-radius:40px;color:#2F3B72;box-shadow:0 6px 14px rgba(80,60,30,.12);}
+#coracao .chip{position:absolute;}
+#coracao .chip span{display:block;font-weight:600;font-size:36px;padding:12px 26px;border-radius:40px;color:#2F3B72;box-shadow:0 6px 14px rgba(80,60,30,.12);}
+#coracao .draw{stroke-dasharray:1;stroke-dashoffset:1;}
 
 
   </style>
-  <div id="coracao" data-composition-id="coracao" data-width="1080" data-height="1920" data-duration="7">
-
-<svg id="coracao-bg" class="full" viewBox="0 0 1080 1920"><defs>
-  <filter id="coracao-wc" x="-30%" y="-30%" width="160%" height="160%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="31" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feGaussianBlur in="d" stdDeviation="5"/>
-  </filter>
-  <filter id="coracao-paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.06 0"/></filter>
-</defs>
-  <g filter="url(#coracao-wc)"><ellipse cx="170" cy="320" rx="260" ry="220" fill="#F7C6CF" opacity="0.6"/>
-<ellipse cx="930" cy="700" rx="240" ry="320" fill="#F4B9A8" opacity="0.5"/>
-<ellipse cx="170" cy="1150" rx="220" ry="200" fill="#F6D98A" opacity="0.45"/>
-  <path d="M-80 1560 C 200 1440 420 1500 620 1560 S 980 1470 1180 1530 L1180 2000 L-80 2000Z" fill="#BFE3CF" opacity="0.75"/>
-<path d="M-80 1700 C 260 1620 520 1700 760 1740 S 1040 1680 1180 1700 L1180 2000 L-80 2000Z" fill="#A9C4EB" opacity="0.55"/></g>
-  <rect width="1080" height="1920" filter="url(#coracao-paper)"/>
-</svg>
-<svg id="coracao-doodles" class="full" viewBox="0 0 1080 1920"><path transform="translate(150,560) scale(1.3)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="none" stroke="#E58C9C" stroke-width="5" stroke-linejoin="round"/><path transform="translate(950,470) scale(1.0)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="#F7C6CF" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/><path transform="translate(960,1120) scale(1.4)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="none" stroke="#E58C9C" stroke-width="5" stroke-linejoin="round"/><path transform="translate(120,1050) scale(0.9)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="#F7C6CF" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/></svg>
-<div id="h-title" class="ttl" style="top:295px;font-size:62px;">Coração que busca<br>e oferece carinho</div>
-<div id="h-photo" class="photo" style="left:300px;top:460px;width:480px;height:500px;">
-  <div class="pin" style="transform:rotate(2.5deg)"><img src="assets/photos/balanco-lucca.jpg" alt=""><div class="tape"></div></div>
-</div>
-<div id="h-w1" class="chip" style="left:170px;top:985px;background:#F7C6CF;transform:rotate(-5deg)">colo</div>
-<div id="h-w2" class="chip" style="left:400px;top:1000px;background:#F6D98A;transform:rotate(2deg)">carinho</div>
-<div id="h-w3" class="chip" style="left:650px;top:980px;background:#BFE3CF;transform:rotate(-3deg)">abraço</div>
-
+  <div id="coracao" data-composition-id="coracao" data-width="1080" data-height="1920" data-duration="7.8">
+<svg id="coracao-bg" class="full" viewBox="0 0 1080 1920"><defs><filter id="coracao-wc" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5"/></filter>
+<filter id="coracao-paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.06 0"/></filter></defs><g filter="url(#coracao-wc)"><ellipse class="blob" cx="170" cy="320" rx="260" ry="220" fill="#F7C6CF" fill-opacity="0.6"/><ellipse class="blob" cx="930" cy="700" rx="240" ry="320" fill="#F4B9A8" fill-opacity="0.5"/><ellipse class="blob" cx="170" cy="1150" rx="220" ry="200" fill="#F6D98A" fill-opacity="0.45"/><path d="M-80 1560 C 200 1440 420 1500 620 1560 S 980 1470 1180 1530 L1180 2000 L-80 2000Z" fill="#BFE3CF" fill-opacity="0.75"/><path d="M-80 1700 C 260 1620 520 1700 760 1740 S 1040 1680 1180 1700 L1180 2000 L-80 2000Z" fill="#A9C4EB" fill-opacity="0.55"/></g><rect width="1080" height="1920" filter="url(#coracao-paper)"/></svg>
+<div class="out full"><svg id="coracao-dd" class="full" viewBox="0 0 1080 1920"><path class="draw d-heart" pathLength="1" transform="translate(150,560) scale(1.3)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="none" stroke="#E58C9C" stroke-width="5" stroke-linejoin="round"/><path class="draw d-heart" pathLength="1" transform="translate(950,470) scale(1.0)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="#F7C6CF" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/><path class="draw d-heart" pathLength="1" transform="translate(960,1120) scale(1.4)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="none" stroke="#E58C9C" stroke-width="5" stroke-linejoin="round"/><path class="draw d-heart" pathLength="1" transform="translate(120,1050) scale(0.9)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="#F7C6CF" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/></svg></div>
+<div id="h-title" class="ttl out" style="top:295px;font-size:62px;"><span class="w">Coração</span> <span class="w">que</span> <span class="w">busca</span><br><span class="w">e</span> <span class="w">oferece</span> <span class="w">carinho</span></div>
+<div class="out"><div id="h-photo" class="photo" style="left:300px;top:460px;width:480px;height:500px;"><div class="pin" style="transform:rotate(2.5deg)"><div class="crop"><img src="assets/photos/balanco-lucca.jpg" alt=""></div><div class="tape"></div></div></div></div>
+<div id="h-w1" class="chip out" style="left:170px;top:985px;"><span style="background:#F7C6CF;transform:rotate(-5deg)">colo</span></div>
+<div id="h-w2" class="chip out" style="left:400px;top:1000px;"><span style="background:#F6D98A;transform:rotate(2deg)">carinho</span></div>
+<div id="h-w3" class="chip out" style="left:650px;top:980px;"><span style="background:#BFE3CF;transform:rotate(-3deg)">abraço</span></div>
   </div>
   <script>
-    window.__timelines = window.__timelines || {};
-    const tl = gsap.timeline({ paused: true });
-    // Storyboard: cena posada (sem animação). A animação entra após o OK.
-    window.__timelines["coracao"] = tl;
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const root = document.getElementById("coracao");
+      const tl = gsap.timeline({ paused: true });
+
+const S = (q) => root.querySelectorAll(q);
+const bloom = (t) => tl.fromTo(S('.blob'), {opacity:0, scale:0.55, transformOrigin:'50% 50%'}, {opacity:1, scale:1, duration:1.0, ease:'expo.out', stagger:0.1}, t);
+const draw = (sel, t, d=0.6, st=0.12) => tl.to(S(sel), {strokeDashoffset:0, duration:d, ease:'power2.inOut', stagger:st}, t);
+const wordsIn = (sel, t, st=0.08) => tl.fromTo(S(sel), {opacity:0, filter:'blur(8px)'}, {opacity:1, filter:'blur(0px)', duration:0.22, ease:'power2.out', stagger:st}, t);
+const write = (sel, t, d=1.0) => tl.fromTo(S(sel), {clipPath:'inset(-20% 100% -20% 0%)'}, {clipPath:'inset(-20% -12% -20% 0%)', duration:d, ease:'power1.inOut'}, t);
+const exitAll = (t) => { tl.to(S('.out'), {opacity:0, filter:'blur(8px)', duration:0.25, ease:'power2.in'}, t); tl.to(S('.blob'), {opacity:0, duration:0.3, ease:'power2.in'}, t); };
+
+
+      bloom(0);
+      wordsIn('#h-title .w', 0.03, 0.07);
+      // a foto balança como o balanço e para
+      tl.fromTo('#h-photo', {opacity:0, rotation:14, transformOrigin:'50% -40%'}, {opacity:1, rotation:-7, duration:0.9, ease:'sine.out'}, 0.05);
+      tl.to('#h-photo', {rotation:4, duration:0.9, ease:'sine.inOut'}, 0.95);
+      tl.to('#h-photo', {rotation:-1.5, duration:0.8, ease:'sine.inOut'}, 1.85);
+      tl.to('#h-photo', {rotation:0, duration:0.7, ease:'sine.inOut'}, 2.65);
+      draw('.d-heart', 1.7, 0.6, 0.18);
+      [['#h-w1', 5.15], ['#h-w2', 5.95], ['#h-w3', 6.75]].forEach(([q, t]) =>
+        tl.fromTo(q, {scale:0, y:24}, {scale:1, y:0, duration:0.55, ease:'back.out(2)'}, t));
+      exitAll(7.52);
+
+      window.__timelines["coracao"] = tl;
+    })();
   </script>
 </template>

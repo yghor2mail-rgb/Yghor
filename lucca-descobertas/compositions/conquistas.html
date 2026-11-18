@@ -1,64 +1,78 @@
 <template>
   <style>
-
 @font-face{font-family:'Fredoka';src:url('assets/fonts/fredoka.woff2') format('woff2');font-weight:300 700;}
 @font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:400 700;}
 
 #conquistas{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#FBF6EC;font-family:'Fredoka',sans-serif;color:#2F3B72;}
 #conquistas .full{position:absolute;inset:0;width:1080px;height:1920px;}
 #conquistas .ttl{position:absolute;left:130px;right:130px;text-align:center;font-weight:600;letter-spacing:-0.01em;line-height:1.02;}
+#conquistas .ttl span{display:inline-block;}
 #conquistas .hand{position:absolute;left:130px;right:130px;text-align:center;font-family:'Caveat',cursive;font-weight:700;color:#C25A45;line-height:1;}
 #conquistas .photo{position:absolute;}
 #conquistas .photo .pin{position:absolute;inset:0;background:#FFFDF8;padding:18px;border-radius:20px;box-shadow:0 18px 40px rgba(80,60,30,.18),0 3px 8px rgba(80,60,30,.10);}
-#conquistas .photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;}
+#conquistas .photo .crop{position:absolute;inset:18px;overflow:hidden;border-radius:10px;}
+#conquistas .photo img{display:block;width:100%;height:100%;object-fit:cover;}
 #conquistas .tape{position:absolute;width:170px;height:44px;left:50%;top:-20px;margin-left:-85px;background:rgba(246,217,138,.85);border-radius:4px;}
-#conquistas .chip{position:absolute;font-weight:600;font-size:36px;padding:12px 26px;border-radius:40px;color:#2F3B72;box-shadow:0 6px 14px rgba(80,60,30,.12);}
+#conquistas .chip{position:absolute;}
+#conquistas .chip span{display:block;font-weight:600;font-size:36px;padding:12px 26px;border-radius:40px;color:#2F3B72;box-shadow:0 6px 14px rgba(80,60,30,.12);}
+#conquistas .draw{stroke-dasharray:1;stroke-dashoffset:1;}
 
-
-#conquistas .dots{position:absolute;left:120px;right:120px;top:660px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;flex-wrap:nowrap;}
+#conquistas .dots{position:absolute;left:120px;right:120px;top:660px;display:flex;justify-content:center;gap:14px;}
 #conquistas .dot{width:72px;height:72px;border-radius:50%;box-shadow:inset -8px -10px 0 rgba(0,0,0,.06);}
 #conquistas .dot.empty{border:6px dashed #C9B48A;background:transparent;box-shadow:none;}
-
   </style>
-  <div id="conquistas" data-composition-id="conquistas" data-width="1080" data-height="1920" data-duration="10">
-
-<svg id="conquistas-bg" class="full" viewBox="0 0 1080 1920"><defs>
-  <filter id="conquistas-wc" x="-30%" y="-30%" width="160%" height="160%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="41" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feGaussianBlur in="d" stdDeviation="5"/>
-  </filter>
-  <filter id="conquistas-paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.06 0"/></filter>
-</defs>
-  <g filter="url(#conquistas-wc)"><ellipse cx="200" cy="300" rx="280" ry="220" fill="#F6D98A" opacity="0.55"/>
-<ellipse cx="900" cy="500" rx="240" ry="220" fill="#A9C4EB" opacity="0.5"/>
-<ellipse cx="900" cy="1150" rx="240" ry="240" fill="#F4B9A8" opacity="0.45"/>
-<ellipse cx="160" cy="1150" rx="200" ry="200" fill="#BFE3CF" opacity="0.55"/>
-  <path d="M-80 1560 C 200 1440 420 1500 620 1560 S 980 1470 1180 1530 L1180 2000 L-80 2000Z" fill="#BFE3CF" opacity="0.75"/>
-<path d="M-80 1700 C 260 1620 520 1700 760 1740 S 1040 1680 1180 1700 L1180 2000 L-80 2000Z" fill="#A9C4EB" opacity="0.55"/></g>
-  <rect width="1080" height="1920" filter="url(#conquistas-paper)"/>
-</svg>
-<div id="k-stats" class="clip" data-start="0" data-duration="5" style="position:absolute;inset:0;">
-  <svg id="conquistasa-doodles" class="full" viewBox="0 0 1080 1920"><path transform="translate(150,420) scale(1.0)" d="M0 -30 L8 -9 L30 -9 L12 4 L19 26 L0 12 L-19 26 L-12 4 L-30 -9 L-8 -9Z" fill="none" stroke="#E9B949" stroke-width="5" stroke-linejoin="round"/><path transform="translate(940,300) scale(0.9)" d="M0 -30 L8 -9 L30 -9 L12 4 L19 26 L0 12 L-19 26 L-12 4 L-30 -9 L-8 -9Z" fill="none" stroke="#7FA6DE" stroke-width="5" stroke-linejoin="round"/><path transform="translate(930,1130) scale(0.8)" d="M0 -30 L8 -9 L30 -9 L12 4 L19 26 L0 12 L-19 26 L-12 4 L-30 -9 L-8 -9Z" fill="none" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/></svg>
-  <div id="k-big" class="ttl" style="top:300px;font-size:220px;line-height:1;font-weight:700;color:#C9821A;">8 de 9</div>
-  <div id="k-lbl" class="ttl" style="top:540px;font-size:54px;font-weight:600;">objetivos conquistados</div>
-  <div class="dots" id="k-dots"><div class="dot" style="background:#F6D98A"></div><div class="dot" style="background:#A9C4EB"></div><div class="dot" style="background:#F4B9A8"></div><div class="dot" style="background:#BFE3CF"></div><div class="dot" style="background:#D7C6EC"></div><div class="dot" style="background:#F6D98A"></div><div class="dot" style="background:#A9C4EB"></div><div class="dot" style="background:#F4B9A8"></div><div class="dot empty"></div></div>
-  <div id="k-sub" class="hand" style="top:775px;font-size:58px;">em Música e Educação Física</div>
+  <div id="conquistas" data-composition-id="conquistas" data-width="1080" data-height="1920" data-duration="12.8">
+<svg id="conquistas-bg" class="full" viewBox="0 0 1080 1920"><defs><filter id="conquistas-wc" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="41" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="5"/></filter>
+<filter id="conquistas-paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.06 0"/></filter></defs><g filter="url(#conquistas-wc)"><ellipse class="blob" cx="200" cy="300" rx="280" ry="220" fill="#F6D98A" fill-opacity="0.55"/><ellipse class="blob" cx="900" cy="500" rx="240" ry="220" fill="#A9C4EB" fill-opacity="0.5"/><ellipse class="blob" cx="900" cy="1150" rx="240" ry="240" fill="#F4B9A8" fill-opacity="0.45"/><ellipse class="blob" cx="160" cy="1150" rx="200" ry="200" fill="#BFE3CF" fill-opacity="0.55"/><path d="M-80 1560 C 200 1440 420 1500 620 1560 S 980 1470 1180 1530 L1180 2000 L-80 2000Z" fill="#BFE3CF" fill-opacity="0.75"/><path d="M-80 1700 C 260 1620 520 1700 760 1740 S 1040 1680 1180 1700 L1180 2000 L-80 2000Z" fill="#A9C4EB" fill-opacity="0.55"/></g><rect width="1080" height="1920" filter="url(#conquistas-paper)"/></svg>
+<div id="k-stats" class="clip" data-start="0" data-duration="7.4" style="position:absolute;inset:0;">
+  <div class="out full"><svg id="conquistas-dda" class="full" viewBox="0 0 1080 1920"><path class="draw d-star-a" pathLength="1" transform="translate(150,420) scale(1.0)" d="M0 -30 L8 -9 L30 -9 L12 4 L19 26 L0 12 L-19 26 L-12 4 L-30 -9 L-8 -9Z" fill="none" stroke="#E9B949" stroke-width="5" stroke-linejoin="round"/><path class="draw d-star-a" pathLength="1" transform="translate(940,300) scale(0.9)" d="M0 -30 L8 -9 L30 -9 L12 4 L19 26 L0 12 L-19 26 L-12 4 L-30 -9 L-8 -9Z" fill="none" stroke="#7FA6DE" stroke-width="5" stroke-linejoin="round"/><path class="draw d-star-a" pathLength="1" transform="translate(930,1130) scale(0.8)" d="M0 -30 L8 -9 L30 -9 L12 4 L19 26 L0 12 L-19 26 L-12 4 L-30 -9 L-8 -9Z" fill="none" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/></svg></div>
+  <div id="k-big" class="ttl out" style="top:300px;font-size:220px;font-weight:700;color:#C9821A;line-height:1"><span id="k-n">8</span> de 9</div>
+  <div id="k-lbl" class="ttl out" style="top:540px;font-size:54px;font-weight:600;">objetivos conquistados</div>
+  <div class="dots out" id="k-dots"><div class="dot" style="background:#F6D98A"></div><div class="dot" style="background:#A9C4EB"></div><div class="dot" style="background:#F4B9A8"></div><div class="dot" style="background:#BFE3CF"></div><div class="dot" style="background:#D7C6EC"></div><div class="dot" style="background:#F6D98A"></div><div class="dot" style="background:#A9C4EB"></div><div class="dot" style="background:#F4B9A8"></div><div class="dot empty" id="k-nine"></div></div>
+  <div id="k-sub" class="hand out" style="top:775px;font-size:58px;">em Música e Educação Física</div>
 </div>
-<div id="k-end" class="clip" data-start="5" data-duration="5" style="position:absolute;inset:0;">
-  <svg id="conquistasb-doodles" class="full" viewBox="0 0 1080 1920"><path transform="translate(160,330) scale(1.1)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="none" stroke="#E58C9C" stroke-width="5" stroke-linejoin="round"/><path transform="translate(930,300) scale(1.0)" d="M0 -30 L8 -9 L30 -9 L12 4 L19 26 L0 12 L-19 26 L-12 4 L-30 -9 L-8 -9Z" fill="none" stroke="#E9B949" stroke-width="5" stroke-linejoin="round"/><path transform="translate(940,1200) scale(1.2)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="#F7C6CF" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/></svg>
-  <div id="k-photo" class="photo" style="left:190px;top:330px;width:700px;height:525px;">
-  <div class="pin" style="transform:rotate(-2deg)"><img src="assets/photos/pro.jpg" alt=""><div class="tape"></div></div>
-</div>
-  <div id="k-msg" class="hand" style="top:900px;font-size:74px;color:#C25A45;">Que venham muitas<br>novas descobertas, Lucca!</div>
+<div id="k-end" class="clip" data-start="7.4" data-duration="5.4" style="position:absolute;inset:0;">
+  <svg id="conquistas-ddb" class="full" viewBox="0 0 1080 1920"><path class="draw d-heart-b" pathLength="1" transform="translate(160,330) scale(1.1)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="none" stroke="#E58C9C" stroke-width="5" stroke-linejoin="round"/><path class="draw d-star-b" pathLength="1" transform="translate(930,300) scale(1.0)" d="M0 -30 L8 -9 L30 -9 L12 4 L19 26 L0 12 L-19 26 L-12 4 L-30 -9 L-8 -9Z" fill="none" stroke="#E9B949" stroke-width="5" stroke-linejoin="round"/><path class="draw d-heart-b" pathLength="1" transform="translate(940,1200) scale(1.2)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="#F7C6CF" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/></svg>
+  <div id="k-photo" class="photo" style="left:190px;top:330px;width:700px;height:525px;"><div class="pin" style="transform:rotate(-2deg)"><div class="crop"><img src="assets/photos/pro.jpg" alt=""></div><div class="tape"></div></div></div>
+  <div id="k-msg" class="hand" style="top:900px;font-size:74px;">Que venham muitas<br>novas descobertas, Lucca!</div>
   <div id="k-sign" class="ttl" style="top:1080px;font-size:32px;font-weight:500;opacity:.75;">Grupo 1 · Colégio Inovati · 2026</div>
 </div>
-
   </div>
   <script>
-    window.__timelines = window.__timelines || {};
-    const tl = gsap.timeline({ paused: true });
-    // Storyboard: cena posada (sem animação). A animação entra após o OK.
-    window.__timelines["conquistas"] = tl;
+    (function () {
+      window.__timelines = window.__timelines || {};
+      const root = document.getElementById("conquistas");
+      const tl = gsap.timeline({ paused: true });
+
+const S = (q) => root.querySelectorAll(q);
+const bloom = (t) => tl.fromTo(S('.blob'), {opacity:0, scale:0.55, transformOrigin:'50% 50%'}, {opacity:1, scale:1, duration:1.0, ease:'expo.out', stagger:0.1}, t);
+const draw = (sel, t, d=0.6, st=0.12) => tl.to(S(sel), {strokeDashoffset:0, duration:d, ease:'power2.inOut', stagger:st}, t);
+const wordsIn = (sel, t, st=0.08) => tl.fromTo(S(sel), {opacity:0, filter:'blur(8px)'}, {opacity:1, filter:'blur(0px)', duration:0.22, ease:'power2.out', stagger:st}, t);
+const write = (sel, t, d=1.0) => tl.fromTo(S(sel), {clipPath:'inset(-20% 100% -20% 0%)'}, {clipPath:'inset(-20% -12% -20% 0%)', duration:d, ease:'power1.inOut'}, t);
+const exitAll = (t) => { tl.to(S('.out'), {opacity:0, filter:'blur(8px)', duration:0.25, ease:'power2.in'}, t); tl.to(S('.blob'), {opacity:0, duration:0.3, ease:'power2.in'}, t); };
+
+
+      bloom(0);
+      draw('.d-star-a', 0.3, 0.5, 0.15);
+      wordsIn('#k-big', 0.08);
+      const cnt = {v:1};
+      tl.fromTo(cnt, {v:1}, {v:8, duration:2.6, ease:'power2.out', onUpdate:() => { root.querySelector('#k-n').textContent = Math.round(cnt.v); }}, 0.6);
+      const dots = S('.dot');
+      [0.6, 0.793, 1.003, 1.235, 1.498, 1.81, 2.217, 3.2].forEach((t, i) =>
+        tl.fromTo(dots[i], {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.4, ease:'back.out(2.2)'}, t));
+      wordsIn('#k-lbl', 3.3);
+      tl.fromTo('#k-nine', {scale:0, opacity:0}, {scale:1, opacity:1, duration:0.5, ease:'back.out(1.6)'}, 3.8);
+      tl.to('#k-nine', {rotation:120, duration:3.0, ease:'none'}, 4.3);
+      write('#k-sub', 5.3, 1.3);
+      tl.to(S('#k-stats .out'), {opacity:0, filter:'blur(8px)', duration:0.25, ease:'power2.in'}, 7.12);
+      // despedida
+      tl.fromTo('#k-photo', {scale:0.88, opacity:0, rotation:-4}, {scale:1, opacity:1, rotation:0, duration:0.9, ease:'expo.out'}, 7.4);
+      tl.fromTo('#k-photo img', {scale:1}, {scale:1.06, duration:5.0, ease:'none'}, 7.4);
+      write('#k-msg', 7.95, 2.6);
+      draw('.d-heart-b', 8.3, 0.6, 0.2); draw('.d-star-b', 8.5, 0.5);
+      tl.fromTo('#k-sign', {opacity:0}, {opacity:0.75, duration:0.5, ease:'power2.out'}, 10.6);
+
+      window.__timelines["conquistas"] = tl;
+    })();
   </script>
 </template>
