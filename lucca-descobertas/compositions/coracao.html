@@ -1,0 +1,52 @@
+<template>
+  <style>
+
+@font-face{font-family:'Fredoka';src:url('assets/fonts/fredoka.woff2') format('woff2');font-weight:300 700;}
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:400 700;}
+
+#coracao{position:absolute;inset:0;width:1080px;height:1920px;overflow:hidden;background:#FBF6EC;font-family:'Fredoka',sans-serif;color:#2F3B72;}
+#coracao .full{position:absolute;inset:0;width:1080px;height:1920px;}
+#coracao .ttl{position:absolute;left:130px;right:130px;text-align:center;font-weight:600;letter-spacing:-0.01em;line-height:1.02;}
+#coracao .hand{position:absolute;left:130px;right:130px;text-align:center;font-family:'Caveat',cursive;font-weight:700;color:#C25A45;line-height:1;}
+#coracao .photo{position:absolute;}
+#coracao .photo .pin{position:absolute;inset:0;background:#FFFDF8;padding:18px;border-radius:20px;box-shadow:0 18px 40px rgba(80,60,30,.18),0 3px 8px rgba(80,60,30,.10);}
+#coracao .photo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px;}
+#coracao .tape{position:absolute;width:170px;height:44px;left:50%;top:-20px;margin-left:-85px;background:rgba(246,217,138,.85);border-radius:4px;}
+#coracao .chip{position:absolute;font-weight:600;font-size:36px;padding:12px 26px;border-radius:40px;color:#2F3B72;box-shadow:0 6px 14px rgba(80,60,30,.12);}
+
+
+  </style>
+  <div id="coracao" data-composition-id="coracao" data-width="1080" data-height="1920" data-duration="7">
+
+<svg id="coracao-bg" class="full" viewBox="0 0 1080 1920"><defs>
+  <filter id="coracao-wc" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="31" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="5"/>
+  </filter>
+  <filter id="coracao-paper"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.06 0"/></filter>
+</defs>
+  <g filter="url(#coracao-wc)"><ellipse cx="170" cy="320" rx="260" ry="220" fill="#F7C6CF" opacity="0.6"/>
+<ellipse cx="930" cy="700" rx="240" ry="320" fill="#F4B9A8" opacity="0.5"/>
+<ellipse cx="170" cy="1150" rx="220" ry="200" fill="#F6D98A" opacity="0.45"/>
+  <path d="M-80 1560 C 200 1440 420 1500 620 1560 S 980 1470 1180 1530 L1180 2000 L-80 2000Z" fill="#BFE3CF" opacity="0.75"/>
+<path d="M-80 1700 C 260 1620 520 1700 760 1740 S 1040 1680 1180 1700 L1180 2000 L-80 2000Z" fill="#A9C4EB" opacity="0.55"/></g>
+  <rect width="1080" height="1920" filter="url(#coracao-paper)"/>
+</svg>
+<svg id="coracao-doodles" class="full" viewBox="0 0 1080 1920"><path transform="translate(150,560) scale(1.3)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="none" stroke="#E58C9C" stroke-width="5" stroke-linejoin="round"/><path transform="translate(950,470) scale(1.0)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="#F7C6CF" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/><path transform="translate(960,1120) scale(1.4)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="none" stroke="#E58C9C" stroke-width="5" stroke-linejoin="round"/><path transform="translate(120,1050) scale(0.9)" d="M0 22 C -40 -6 -30 -38 -8 -30 C -2 -28 0 -22 0 -18 C 0 -22 2 -28 8 -30 C 30 -38 40 -6 0 22Z" fill="#F7C6CF" stroke="#E39A86" stroke-width="5" stroke-linejoin="round"/></svg>
+<div id="h-title" class="ttl" style="top:295px;font-size:62px;">Coração que busca<br>e oferece carinho</div>
+<div id="h-photo" class="photo" style="left:300px;top:460px;width:480px;height:500px;">
+  <div class="pin" style="transform:rotate(2.5deg)"><img src="assets/photos/balanco-lucca.jpg" alt=""><div class="tape"></div></div>
+</div>
+<div id="h-w1" class="chip" style="left:170px;top:985px;background:#F7C6CF;transform:rotate(-5deg)">colo</div>
+<div id="h-w2" class="chip" style="left:400px;top:1000px;background:#F6D98A;transform:rotate(2deg)">carinho</div>
+<div id="h-w3" class="chip" style="left:650px;top:980px;background:#BFE3CF;transform:rotate(-3deg)">abraço</div>
+
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    // Storyboard: cena posada (sem animação). A animação entra após o OK.
+    window.__timelines["coracao"] = tl;
+  </script>
+</template>

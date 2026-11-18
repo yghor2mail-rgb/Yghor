@@ -1,0 +1,28 @@
+<template>
+  <style>
+
+@font-face{font-family:'Fredoka';src:url('assets/fonts/fredoka.woff2') format('woff2');font-weight:300 700;}
+@font-face{font-family:'Caveat';src:url('assets/fonts/caveat.woff2') format('woff2');font-weight:400 700;}
+
+#legendas{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none;}
+#legendas .cap{position:absolute;left:130px;right:130px;top:1080px;height:160px;display:flex;align-items:center;justify-content:center;}
+#legendas .cap span{font-family:'Fredoka',sans-serif;font-weight:500;font-size:40px;line-height:1.2;color:#2F3B72;text-align:center;background:rgba(255,253,247,.92);padding:16px 30px;border-radius:28px;box-shadow:0 8px 20px rgba(80,60,30,.10);}
+  </style>
+  <div id="legendas" data-composition-id="legendas" data-width="1080" data-height="1920" data-duration="43">
+<div id="cap01" class="clip cap" data-start="0.3" data-duration="3.6"><span>Com quase dois aninhos, cada pequena descoberta</span></div>
+<div id="cap02" class="clip cap" data-start="3.9" data-duration="1.7"><span>é uma grande conquista.</span></div>
+<div id="cap03" class="clip cap" data-start="5.6" data-duration="1.4"><span>Esse é o Lucca!</span></div>
+<div id="cap04" class="clip cap" data-start="7.3" data-duration="2.7"><span>Ele sobe, desce, pula, corre...</span></div>
+<div id="cap05" class="clip cap" data-start="10.0" data-duration="5.0"><span>e anda de bicicleta com equilíbrio e muita confiança.</span></div>
+<div id="cap06" class="clip cap" data-start="15.3" data-duration="3.3"><span>Com as mãos, descobre tintas, texturas e cores.</span></div>
+<div id="cap07" class="clip cap" data-start="18.6" data-duration="2.4"><span>E a cada dia, uma palavra nova:</span></div>
+<div id="cap08" class="clip cap" data-start="21.0" data-duration="5.0"><span>na música de bom-dia, ele lembra o nome dos amigos e da família.</span></div>
+<div id="cap09" class="clip cap" data-start="26.3" data-duration="2.9"><span>Amoroso, adora estar com os amigos...</span></div>
+<div id="cap10" class="clip cap" data-start="29.2" data-duration="3.8"><span>e sempre pede um colo, um carinho, um abraço.</span></div>
+<div id="cap11" class="clip cap" data-start="33.3" data-duration="4.7"><span>Neste semestre, conquistou 8 de 9 objetivos em Música e Educação Física.</span></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["legendas"] = gsap.timeline({ paused: true });
+  </script>
+</template>

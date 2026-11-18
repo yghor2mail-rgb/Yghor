@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #FBF6EC; }
+      #main { position: relative; width: 1080px; height: 1920px; }
+      #h-legendas { z-index: 10; }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="43" data-width="1080" data-height="1920">
+      <div id="h-abertura" class="clip" data-composition-id="abertura" data-composition-src="compositions/abertura.html" data-start="0" data-duration="7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="h-corpo" class="clip" data-composition-id="corpo" data-composition-src="compositions/corpo.html" data-start="7" data-duration="8" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="h-maos" class="clip" data-composition-id="maos" data-composition-src="compositions/maos.html" data-start="15" data-duration="11" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="h-coracao" class="clip" data-composition-id="coracao" data-composition-src="compositions/coracao.html" data-start="26" data-duration="7" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="h-conquistas" class="clip" data-composition-id="conquistas" data-composition-src="compositions/conquistas.html" data-start="33" data-duration="10" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="h-legendas" class="clip" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="43" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
