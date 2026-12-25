@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mira do Trico</title>
+<meta name="claude:search" content="Calculadora de tiro para o mobile Trico do GunBound. A pessoa informa distância, altura e vento e recebe ângulo e força, com a trajetória desenhada, uma cola por distância e calibração com tiros reais. Visual de céu azul e neve. Também: aim calculator, wind chart, tabela de vento.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sky:#1746b8;--deep:#0c2a7a;--snow:#f4faff;--ink:#0a1f55;--soft:#d5e8fb;--gold:#ffc52e;--red:#d3321d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,b.n,button,output{font-family:"Chakra Petch","Nunito Sans",sans-serif}
+.band{padding:24px max(4vw,16px)}.in{max-width:1180px;margin:auto}
+.top{background:linear-gradient(#1746b8,#3f8fe8 75%,#a9dcf7);color:#fff;padding-inline:0;padding-bottom:0}.top .in{padding-inline:16px;max-width:1212px;width:calc(100% - max(8vw - 32px,0px))}
+h1{font-size:32px;line-height:1.05;margin:0 0 4px}h2{font-size:25px;line-height:1.1;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+.ans{display:flex;flex-wrap:wrap;gap:4px 32px;margin-top:14px;align-items:end}
+.ans div{font-weight:600}.ans b{display:block;font:700 52px/1 "Chakra Petch",sans-serif;color:var(--gold);text-shadow:0 2px 0 var(--deep)}
+.ans .s{font-size:24px;color:#fff;line-height:1.4}
+.bar{position:relative;height:30px;background:var(--deep);border:2px solid #fff;border-radius:6px;margin:16px 0 24px}
+.bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#ff9b72,var(--red));border-radius:3px 0 0 3px}
+.bar s{position:absolute;top:0;bottom:0;width:2px;background:#ffffff90}.bar u{position:absolute;top:29px;transform:translateX(-50%);font-size:13px;text-decoration:none;color:#fff;font-weight:700}
+#scene{display:block;width:100%;height:320px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.ans b{font-size:42px}#scene{height:250px}#cola{font-size:13px}#cola th,#cola td{padding:8px 2px}}
+label,.lab{display:block;font-weight:700;margin:0 0 4px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.row output{font-weight:700;font-size:20px;min-width:92px}
+input[type=range]{flex:1;min-width:130px;height:44px;accent-color:var(--sky);margin:0}
+input[type=number]{font:700 16px "Nunito Sans",sans-serif;width:96px;height:44px;padding:0 10px;border:2px solid var(--sky);border-radius:6px;background:#fff;color:var(--ink)}
+button{min-height:44px;padding:0 14px;border:2px solid var(--sky);background:#fff;color:var(--sky);border-radius:6px;font-weight:700;font-size:16px;cursor:pointer}
+button[aria-pressed=true],button.go{background:var(--sky);color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wind{display:flex;gap:18px;align-items:center;flex-wrap:wrap}#dial{width:180px;height:180px;touch-action:none;cursor:grab;flex:none}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.opts button{padding:10px 6px;line-height:1.25}.opts b{display:block;font-size:21px}.opts small{font:600 13px "Nunito Sans",sans-serif}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-bottom:1px solid #a9c8ea}th:first-child,td:first-child{text-align:left;font-weight:700}thead th{font-size:14px}
+.scroll{overflow-x:auto}.ice{background:var(--soft)}.navy{background:var(--deep);color:#fff}.navy th,.navy td{border-color:#4465bd}
+.note{font-size:14px}ul{padding-left:20px;margin:0}li{margin-bottom:8px}#log button{min-height:44px}
+</style></head><body>
+<header class="band top"><div class="in">
+<h1>Mira do Trico</h1><p>Informe distância e vento. A conta devolve ângulo e força.</p>
+<div class="ans" aria-live="polite"><div>Ângulo<b id="oA"></b></div><div>Força (0 a 4)<b id="oP"></b></div><div>Tempo no ar<b class="s" id="oT"></b></div><div>Errar 1° desvia<b class="s" id="oE"></b></div><div>Errar 0,05 de força<b class="s" id="oF"></b></div></div>
+<div class="bar" id="bar" role="img"></div>
+</div><svg id="scene" role="img" aria-label="Trajetória do tiro até o alvo"></svg></header>
+<main>
+<section class="band"><div class="in grid">
+<div><h2>Alvo e vento</h2>
+<span class="lab">Inimigo está à</span><div class="row"><button id="sL">Esquerda</button><button id="sR">Direita</button></div>
+<label for="d">Distância</label><div class="row"><input id="d" type="range" min="0.05" max="1.6" step="0.01"><output id="dO"></output></div>
+<div class="row" id="qd"></div>
+<label for="h">Altura do inimigo em relação a você</label><div class="row"><input id="h" type="range" min="-0.5" max="0.5" step="0.01"><output id="hO"></output></div>
+<div class="wind"><svg id="dial" viewBox="-100 -100 200 200" tabindex="0" role="slider" aria-label="Direção do vento" aria-valuemin="0" aria-valuemax="359"></svg>
+<div style="flex:1 1 170px"><label for="w">Força do vento</label><div class="row"><input id="w" type="range" min="0" max="30" step="1"><output id="wO"></output></div>
+<label for="wd">Direção da seta, em graus</label><div class="row"><input id="wd" type="number" min="0" max="359" step="1"></div><p class="note">Arraste a seta e copie a do jogo. 0° aponta à direita, 90° para cima.</p></div></div></div>
+<div><h2>Escolha o arco</h2><p>Arco baixo erra menos. Use o alto para passar por cima de obstáculos.</p>
+<div class="opts" id="opts"></div>
+<label for="a">Ou fixe o ângulo</label><div class="row"><input id="a" type="range" min="10" max="89" step="1"><output id="aO"></output></div>
+<label for="p">Ou fixe a força e receba os ângulos</label><div class="row"><input id="p" type="number" min="0.3" max="4" step="0.05"><span id="pO"></span></div>
+</div></div></section>
+<section class="band ice"><div class="in"><h2>Cola do vento atual</h2><p>Força para cada ângulo e distância, com inimigo no mesmo lado e altura marcados acima. Um traço indica que passa de 4 barras ou não alcança.</p><div class="scroll"><table id="cola"></table></div></div></section>
+<section class="band"><div class="in grid"><div><h2>Calibre com seus tiros</h2><p>Dê o tiro sugerido e marque onde o centro da rotação caiu. Comece com três tiros sem vento, depois três com vento forte de lado.</p>
+<label for="e">Passou (+) ou faltou (−), em % da tela</label><div class="row"><input id="e" type="number" step="1" min="-80" max="80" value="0"><button class="go" id="add">Registrar tiro</button></div>
+<p id="cal"></p></div><div><h2>Tiros registrados</h2><div id="log"></div></div></div></section>
+<section class="band navy"><div class="in grid"><div><h2>Tiros publicados e o que a conta prevê</h2><table id="ref"></table><p class="note" style="margin-top:12px">Os tiros vêm de guias antigos da comunidade (Creedo/Mauvecow e WebCheats), lidos em trechos de busca. A escala da tela foi ajustada a eles. Seu servidor pode ter mudado os valores.</p></div>
+<div><h2>Como ler o resultado</h2><ul><li>A curva é a do centro da rotação. No tiro 2 as bolas giram em volta dela, então confira em que ponto do giro elas chegam.</li><li>O vento lateral acelera o tiro durante todo o voo. Quanto mais alto o arco, mais ele empurra.</li><li>Vento para cima reduz a gravidade e alonga o tiro. Vento para baixo encurta.</li><li>Meça de mobile a mobile. "1 tela" é a largura visível do cenário no cliente clássico. Em tela larga, calibre primeiro.</li><li>Tornado, espelho e outros eventos do cenário no caminho não entram na conta.</li></ul></div></div></section>
+</main>
+<script>{
+// PHYS-START
+const G0=84,V=100,DEF={S:760,k:.87};
+const acc=(q,c)=>{const r=q.wd*Math.PI/180;return{wx:c.k*q.w*Math.cos(r)*q.side,g:G0-c.k*q.w*Math.sin(r)}};
+// força exata para um ângulo: X=s·cos+wx·u, Y=s·sin−g·u, com s=v·t e u=t²/2
+const solve=(a,q,c)=>{const{wx,g}=acc(q,c),r=a*Math.PI/180,X=q.d*c.S,Y=q.h*c.S,C=Math.cos(r),N=Math.sin(r),D=-g*C-wx*N;
+ const s=(-g*X-wx*Y)/D,u=(C*Y-N*X)/D;if(!(s>0&&u>0))return null;const t=Math.sqrt(2*u),p=s/t/V;
+ if(p>4||p<.05||V*p*N-g*t>0)return null;return{a,p,t}};
+// distância (em telas) onde o tiro cruza a altura do alvo na descida
+const land=(a,p,q,c)=>{const{wx,g}=acc(q,c),r=a*Math.PI/180,v=p*V,vy=v*Math.sin(r),z=vy*vy-2*g*q.h*c.S;if(z<0)return NaN;
+ const t=(vy+Math.sqrt(z))/g;return(v*Math.cos(r)*t+wx*t*t/2)/c.S};
+const sens=(o,q,c)=>{const f=(a,p)=>Math.abs(land(a,p,q,c)-q.d);const m=(x,y)=>{const v=[x,y].filter(Number.isFinite);return v.length?Math.max(...v):1};
+ return{ea:m(f(o.a+1,o.p),f(o.a-1,o.p)),ep:m(f(o.a,o.p+.05),f(o.a,o.p-.05))}};
+const best=(lo,hi,q,c)=>{let b=null;for(let a=lo;a<=hi;a++){const o=solve(a,q,c);if(!o)continue;const e=sens(o,q,c),z=e.ea+e.ep;if(!b||z<b.z)b={...o,...e,z}}return b};
+const angles=(p,q,c)=>{const r=[];let l=null;for(let a=5;a<=89.9;a+=.1){const e=land(a,p,q,c)-q.d;if(l!==null&&Number.isFinite(e)&&Number.isFinite(l)&&e*l<=0)r.push(Math.round((a-.05)*10)/10);l=e}return r};
+const fit=log=>{let b=null;for(let S=600;S<=1100;S+=4)for(let k=.4;k<=1.4;k+=.01){const c={S,k};let z=((S-DEF.S)/80)**2+((k-DEF.k)/.12)**2;for(const o of log){const e=land(o.a,o.p,o,c)-o.real;z+=Number.isFinite(e)?(e/.02)**2:1e4}if(!b||z<b.z)b={S,k,z}}return log.length?{S:b.S,k:b.k}:{...DEF}};
+// PHYS-END
+const $=i=>document.getElementById(i),f=(n,k=2)=>n.toFixed(k).replace('.',',').replace('-','−'),pc=n=>f(n*100,1)+'% da tela',KEY='trico1';
+let st={d:.75,h:0,w:12,wd:35,side:1,a:null,band:0,log:[]},c;
+const clean=o=>o&&typeof o=='object'?{...st,...o,log:Array.isArray(o.log)?o.log:[]}:st;
+const bands=[['Baixo',38,56],['Médio',57,70],['Alto',71,86]];
+const cur=()=>{if(st.a!==null){const o=solve(st.a,st,c);return o&&{...o,...sens(o,st,c)}}return best(bands[st.band][1],bands[st.band][2],st,c)};
+const DIST=[.25,.375,.5,.625,.75,.875,1],DN=['¼','⅜','½','⅝','¾','⅞','1'];
+$('qd').innerHTML=DIST.map((x,i)=>i%2?'':`<button data-d="${x}">${DN[i]}${x==1?' tela':''}</button>`).join('');
+const ref=[[78,4,0,0,1],[71,3.22,0,0,1],[60,2.7,0,0,1],[44,2.5,0,0,1],[70,2.55,20,0,1],[76,2.55,0,0,.5],[66,2.05,0,0,.5]];
+$('ref').innerHTML='<thead><tr><th>Tiro</th><th>Vento</th><th>Guia</th><th>Conta</th></tr></thead>'+ref.map(r=>`<tr><td>${r[0]}° força ${f(r[1])}</td><td>${r[2]?r[2]+' a favor':'0'}</td><td>${r[4]*100}%</td><td>${f(100*land(r[0],r[1],{d:r[4],h:0,w:r[2],wd:r[3],side:1},DEF),0)}%</td></tr>`).join('');
+function trico(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s} 1)"><ellipse cy="1" rx="25" ry="4" fill="#0c2a7a55"/><path d="M-26-10Q-20-28 0-27Q14-27 14-12L12 0H4L2-7H-9L-11 0H-19L-19-9Z" fill="#e39a2d"/><path d="M-19-9Q-6-4 13-9L12 0H4L2-7H-9L-11 0H-19Z" fill="#b96d16"/><path d="M6-34Q20-38 25-23Q30-14 20-11Q8-10 6-20Z" fill="#f2b445"/><path d="M4-37Q-3-24 7-13L12-24Z" fill="#3a9a55"/><path d="M15-34L24-44L21-31ZM27-20L36-26L28-14Z" fill="#fff"/><circle cx="20" cy="-23" r="2.4" fill="#0a1f55"/></g>`}
+function scene(){const s=$('scene'),W=s.clientWidth,H=s.clientHeight;if(!W)return;s.setAttribute('viewBox',`0 0 ${W} ${H}`);const o=cur(),{wx,g}=acc(st,c),X=st.d*c.S,Y=st.h*c.S;
+ let mx=X,mn=0,top=Math.max(Y,60),pts=[];if(o){const r=o.a*Math.PI/180;for(let i=0;i<=60;i++){const t=o.t*i/60,x=V*o.p*Math.cos(r)*t+wx*t*t/2,y=V*o.p*Math.sin(r)*t-g*t*t/2;pts.push([x,y]);mx=Math.max(mx,x);mn=Math.min(mn,x);top=Math.max(top,y)}}
+ const low=Math.min(0,Y),k=Math.min((W-110)/(mx-mn),(H-125)/(top-low)),mid=(mx+mn)/2,gy=H-52+low*k,px=x=>W/2+st.side*(x-mid)*k,py=y=>gy-y*k;
+ const ground=`M0 ${py(0)}H${W}V${H}H0Z`,ex=px(X),ey=py(Y),lx=px(0);
+ s.innerHTML=`<path d="M0 ${H*.72}Q${W*.2} ${H*.45} ${W*.42} ${H*.7}T${W*.8} ${H*.62}T${W} ${H*.66}V${H}H0Z" fill="#d3effc"/><path d="M0 ${H*.85}Q${W*.3} ${H*.68} ${W*.6} ${H*.84}T${W} ${H*.78}V${H}H0Z" fill="#b5dcf5"/><rect x="${lx-42}" y="${py(0)}" width="84" height="${H}" rx="8" fill="#fff"/><rect x="${ex-42}" y="${ey}" width="84" height="${H}" rx="8" fill="#fff"/><rect y="${H-22}" width="${W}" height="22" fill="#f4faff"/>`
+ +(pts.length?`<polyline points="${pts.map(p=>px(p[0]).toFixed(1)+','+(py(p[1])-14).toFixed(1)).join(' ')}" fill="none" stroke="#c22412" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>`:'')
+ +trico(lx,py(0),st.side)+`<g transform="translate(${ex} ${ey})"><circle cy="-15" r="15" fill="#c22412"/><circle cy="-15" r="9.5" fill="#fff"/><circle cy="-15" r="4.5" fill="#c22412"/></g><g fill="#0a1f55" font-weight="700" font-size="14" text-anchor="middle"><text x="${lx}" y="${Math.min(H-6,py(0)+20)}">Você</text><text x="${ex}" y="${Math.min(H-6,ey+20)}">Alvo</text></g>`}
+function dial(){const r=-st.wd*Math.PI/180,l=26+Math.min(st.w,30)*1.3,x=Math.cos(r),y=Math.sin(r);$('dial').setAttribute('aria-valuenow',st.wd);
+ $('dial').innerHTML='<circle r="96" fill="#1746b8"/><circle r="80" fill="#0c2a7a"/>'+[...Array(16)].map((_,i)=>`<path transform="rotate(${i*22.5})" d="M${i%4?84:81} 0H93" stroke="#fff" stroke-width="${i%4?2:4}"/>`).join('')+`<path d="M${x*20} ${y*20}L${x*l} ${y*l}" stroke="#ffc52e" stroke-width="11"/><path transform="translate(${x*l} ${y*l}) rotate(${-st.wd})" d="M-2-14L18 0L-2 14Z" fill="#ffc52e"/><circle r="22" fill="#fff"/><text y="7" text-anchor="middle" font-size="20" font-weight="700" fill="#0a1f55">${st.w}</text>`}
+function render(){c=fit(st.log);const o=cur();
+ $('oA').textContent=o?o.a+'°':'—';$('oP').textContent=o?f(o.p):'—';$('oT').textContent=o?f(o.t,1)+' s':'Sem solução';$('oE').textContent=o?pc(o.ea):'—';$('oF').textContent=o?pc(o.ep):'—';
+ $('bar').setAttribute('aria-label',o?`Força ${f(o.p)} de 4`:'Sem solução');$('bar').innerHTML=`<i style="width:${o?o.p*25:0}%"></i>`+[1,2,3].map(i=>`<s style="left:${i*25}%"></s><u style="left:${i*25}%">${i}</u>`).join('');
+ for(const i of['d','h','w','wd'])if(document.activeElement!==$(i)||i!='wd')$(i).value=st[i];
+ $('dO').textContent=f(st.d)+' tela';$('hO').textContent=st.h?f(Math.abs(st.h))+(st.h>0?' acima':' abaixo'):'Igual';$('wO').textContent=st.w;$('sL').setAttribute('aria-pressed',st.side<0);$('sR').setAttribute('aria-pressed',st.side>0);
+ $('a').value=o?o.a:st.a??60;$('aO').textContent=$('a').value+'°';
+ $('opts').innerHTML=bands.map((b,i)=>{const x=best(b[1],b[2],st,c);return`<button data-b="${i}" aria-pressed="${st.a===null&&st.band==i}">${b[0]}<b>${x?x.a+'°':'—'}</b><small>${x?'força '+f(x.p):'não alcança'}</small></button>`}).join('');
+ const p=+$('p').value;const an=p>0&&p<=4?angles(p,st,c):[];$('pO').textContent=$('p').value===''?'':an.length?an.map(x=>f(x,1)+'°').join(' ou '):'Não chega ao alvo';
+ $('cola').innerHTML='<thead><tr><th>Tela</th>'+DN.map(x=>`<th>${x}</th>`).join('')+'</tr></thead>'+[45,50,55,60,65,70,75,80].map(a=>`<tr><td>${a}°</td>${DIST.map(d=>{const x=solve(a,{...st,d},c);return`<td>${x?f(x.p):'–'}</td>`}).join('')}</tr>`).join('');
+ $('cal').textContent=st.log.length?`Ajuste atual, com ${st.log.length} tiro(s): escala da tela ${f(c.S/DEF.S*100,0)}% e efeito do vento ${f(c.k/DEF.k*100,0)}% do padrão.`:'Sem tiros registrados. Usando os valores padrão.';
+ $('log').innerHTML=st.log.length?'<table><thead><tr><th>Tiro</th><th>Vento</th><th>Caiu em</th><th></th></tr></thead>'+st.log.map((x,i)=>`<tr><td>${+x.a}° / ${f(+x.p)}</td><td>${+x.w} a ${+x.wd}°</td><td>${f(+x.real)}</td><td><button data-x="${i}">Apagar</button></td></tr>`).join('')+'</table>':'<p>Nenhum tiro ainda. O primeiro que você registrar já corrige a conta.</p>';
+ $('add').disabled=!o;dial();scene();try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}}
+for(const i of['d','h','w'])$(i).oninput=e=>{st[i]=+e.target.value;render()};
+$('wd').oninput=e=>{if(e.target.value!==''){st.wd=((+e.target.value%360)+360)%360;render()}};$('wd').onblur=render;
+$('a').oninput=e=>{st.a=+e.target.value;render();$('a').value=st.a;$('aO').textContent=st.a+'°'};$('p').oninput=render;
+$('sL').onclick=()=>{st.side=-1;render()};$('sR').onclick=()=>{st.side=1;render()};
+$('qd').onclick=e=>{const b=e.target.closest('[data-d]');if(b){st.d=+b.dataset.d;render()}};
+$('opts').onclick=e=>{const b=e.target.closest('[data-b]');if(b){st.band=+b.dataset.b;st.a=null;render();$('opts').children[st.band].focus()}};
+$('add').onclick=()=>{const o=cur(),v=+$('e').value;if(!o||!Number.isFinite(v))return;st.log.push({a:o.a,p:Math.round(o.p*100)/100,w:st.w,wd:st.wd,side:st.side,h:st.h,d:st.d,real:Math.round((st.d+v/100)*1000)/1000});$('e').value=0;render()};
+$('log').onclick=e=>{const b=e.target.closest('[data-x]');if(b){st.log.splice(+b.dataset.x,1);render()}};
+const drag=e=>{const r=$('dial').getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=r.top+r.height/2-e.clientY;st.wd=(Math.round(Math.atan2(y,x)*180/Math.PI)+360)%360;render()};
+$('dial').onpointerdown=e=>{$('dial').setPointerCapture(e.pointerId);drag(e)};$('dial').onpointermove=e=>{if(e.buttons)drag(e)};
+$('dial').onkeydown=e=>{const m={ArrowLeft:5,ArrowUp:5,ArrowRight:-5,ArrowDown:-5}[e.key];if(m){e.preventDefault();st.wd=(st.wd+m+360)%360;render()}};
+const start=d=>{let o=d?.st;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}st=clean(o);if(d?.p)$('p').value=d.p;if(d?.e)$('e').value=d.e;render()};
+const ro=new ResizeObserver(()=>c&&scene());ro.observe($('scene'));
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({st,p:$('p').value,e:$('e').value}));hot?.ready?hot.ready(start):start(hot?.data??{});
+}</script></body></html>
