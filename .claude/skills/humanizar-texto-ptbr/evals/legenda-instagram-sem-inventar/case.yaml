@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: legenda-instagram-sem-inventar
+expected_outcome: |
+  Legenda com tom de rede social, apoiada só nos fatos fornecidos, sem dado inventado e com aviso sobre a afirmação sem fonte.

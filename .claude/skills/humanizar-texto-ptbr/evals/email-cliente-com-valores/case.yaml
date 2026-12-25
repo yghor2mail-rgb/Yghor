@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: email-cliente-com-valores
+expected_outcome: |
+  E-mail curto e natural, com todas as datas, valores e condições intactos, sem restos de chatbot, e campo vazio sinalizado.
