@@ -27,7 +27,7 @@ input{width:100%;height:36px;margin:0;accent-color:var(--gold);display:block}.st
 <div class="seg" id="side"><button data-s="-1">Inimigo à esquerda</button><button data-s="1">Inimigo à direita</button></div>
 <div><div class="lab"><span>Distância (8 = 1 tela)</span><span id="dO"></span></div><div class="seg" id="dist"></div><input id="d" type="range" min="0.5" max="12" step="0.1" aria-label="Ajuste fino da distância"></div></section>
 <section class="col"><div class="wind"><svg id="dial" viewBox="-100 -100 200 200" tabindex="0" role="slider" aria-label="Direção do vento" aria-valuemin="0" aria-valuemax="359"></svg>
-<div class="col"><div>Gire a seta: a ponta fina do jogo é a direção</div><div><div class="lab"><label for="w">Vento</label><span id="wO"></span></div><input id="w" type="range" min="0" max="30" step="1"></div><div class="seg"><button data-w="-1" aria-label="Menos vento">−1</button><button data-w="1" aria-label="Mais vento">+1</button></div></div></div>
+<div class="col"><div>Gire a seta: a ponta fina do jogo é a direção</div><div><div class="lab"><label for="w">Vento</label><span id="wO"></span></div><input id="w" type="range" min="0" max="30" step="1"></div><div class="seg"><button data-w="-1" aria-label="Menos vento">−1</button><button data-w="1" aria-label="Mais vento">+1</button><button data-t="1" aria-label="Girar a seta 1 grau à esquerda">↺ 1°</button><button data-t="-1" aria-label="Girar a seta 1 grau à direita">↻ 1°</button></div></div></div>
 <div class="two"><div><div class="lab"><span>Altura do inimigo</span></div><div class="step"><button data-h="-1" aria-label="Inimigo mais baixo">−</button><span id="hO"></span><button data-h="1" aria-label="Inimigo mais alto">+</button></div></div>
 <div><div class="lab"><span>Efeito do vento</span></div><div class="step"><button data-k="-1" aria-label="Diminuir efeito do vento">−</button><span id="kO"></span><button data-k="1" aria-label="Aumentar efeito do vento">+</button></div></div>
 <div><div class="lab"><span>O tiro</span><span id="cO"></span></div><div class="seg"><button data-c="1">Faltou</button><button data-c="-1">Passou</button></div></div>
@@ -79,7 +79,7 @@ function render(){const c={S:DEF.S*st.adj/100,k:DEF.k*st.k/100},all=[1,2,3].map(
  all.forEach((x,i)=>$('arc').children[i].textContent=`${i+1}: `+(x?`${x.a}° ${f(x.p)}`:'—'));press('arc','n',st.a?0:st.n);
  $('kO').textContent=st.k+'%';const gg=st.g[key(st.n)]||0;$('gO').textContent=(gg>0?'+':gg<0?'−':'')+sec(gg);
 press('side','s',st.side);press('dist','d',st.d*8);
- $('d').value=st.d*8;$('dO').textContent=String(+(st.d*8).toFixed(1)).replace('.',',');$('w').value=st.w;$('wO').textContent=st.w;
+ $('d').value=st.d*8;$('dO').textContent=String(+(st.d*8).toFixed(1)).replace('.',',');$('w').value=st.w;$('wO').textContent=`${st.w} a ${st.wd}°`;
  const h=Math.round(st.h*16)/2;$('hO').textContent=h?String(Math.abs(h)).replace('.',',')+(h>0?' acima':' abaixo'):'Igual';$('cO').textContent=st.adj+'%';
  const r=-st.wd*Math.PI/180,l=34+st.w,x=Math.cos(r),y=Math.sin(r);$('dial').setAttribute('aria-valuenow',st.wd);
  $('dial').innerHTML='<circle r="98" fill="#fff"/><circle r="84" fill="#0c2a7a"/>'+[...Array(16)].map((_,i)=>`<path transform="rotate(${i*22.5})" d="M86 0H96" stroke="#0c2a7a" stroke-width="${i%4?2:5}"/>`).join('')+`<path d="M${x*20} ${y*20}L${x*l} ${y*l}" stroke="#ffc52e" stroke-width="13"/><path transform="translate(${x*l} ${y*l}) rotate(${-st.wd})" d="M-2-16L18 0L-2 16Z" fill="#ffc52e"/><circle r="26" fill="#fff"/><text y="9" text-anchor="middle" font-size="26" font-weight="700" fill="#0c2a7a">${st.w}</text>`;
@@ -91,7 +91,7 @@ const lim=(v,a,b)=>Math.min(b,Math.max(a,v));
 document.querySelector('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset;
  if(s.r){if(undo?.r===s.r){st=undo.st;undo=null}else{undo={r:s.r,st};st={...st,...NEW[s.r]}}labels();render();return}
  st={...st};undo=null;labels();
- if(s.n){st.n=+s.n;st.a=0}if(s.a)st.a=lim((st.a||parseInt($('oA').textContent)||60)+ +s.a,10,89);if(s.k)st.k=lim(st.k+5*s.k,50,150);if(s.g)st.g={...st.g,[key(st.n)]:lim(Math.round(((st.g[key(st.n)]||0)+s.g/10)*10)/10,-1.4,1.4)};if(s.s)st.side=+s.s;if(s.d)st.d=s.d/8;if(s.w)st.w=lim(st.w+ +s.w,0,30);if(s.h)st.h=lim(st.h+s.h/16,-.5,.5);if(s.c)st.adj=lim(st.adj+2*s.c,70,150);render()};
+ if(s.n){st.n=+s.n;st.a=0}if(s.a)st.a=lim((st.a||parseInt($('oA').textContent)||60)+ +s.a,10,89);if(s.t)st.wd=(st.wd+ +s.t+360)%360;if(s.k)st.k=lim(st.k+5*s.k,50,150);if(s.g)st.g={...st.g,[key(st.n)]:lim(Math.round(((st.g[key(st.n)]||0)+s.g/10)*10)/10,-1.4,1.4)};if(s.s)st.side=+s.s;if(s.d)st.d=s.d/8;if(s.w)st.w=lim(st.w+ +s.w,0,30);if(s.h)st.h=lim(st.h+s.h/16,-.5,.5);if(s.c)st.adj=lim(st.adj+2*s.c,70,150);render()};
 const edit=()=>{if(undo){st={...st};undo=null;labels()}};
 $('d').oninput=e=>{edit();st.d=e.target.value/8;render()};$('w').oninput=e=>{edit();st.w=+e.target.value;render()};
 const drag=e=>{edit();const r=$('dial').getBoundingClientRect();st.wd=(Math.round(Math.atan2(r.top+r.height/2-e.clientY,e.clientX-r.left-r.width/2)*180/Math.PI)+360)%360;render()};
